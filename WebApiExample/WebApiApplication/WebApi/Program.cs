@@ -9,7 +9,8 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Configuration();
 
 builder.Services
-    .UseSQLiteDBSetting()
+    .UseMongoDBSetting("mongodb://localhost:27017/users?directConnection=true")
+    //.UseSQLiteDBSetting()
     .UseNlog()
     .UseSwagger()
     .UseMapper()

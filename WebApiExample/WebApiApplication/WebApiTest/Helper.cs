@@ -6,7 +6,7 @@ using WebApiTest.Extensions;
 
 namespace WebApiTest;
 
-internal class Helper
+internal static class Helper
 {
     private static IServiceProvider? serviceProvider;
 
@@ -61,7 +61,7 @@ internal class Helper
 
     public static async Task<HttpClient> Login(string login = "string", string password = "string", EnAuth auth = EnAuth.None)
     {
-        if (serviceProvider == null) serviceProvider = GetServiceProvider();
+        serviceProvider ??= GetServiceProvider();
         HttpClient? client = null;
         switch (auth)
         {

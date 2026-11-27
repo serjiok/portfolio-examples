@@ -18,7 +18,7 @@ internal static class Requests
         return response.StatusCode == System.Net.HttpStatusCode.OK;
     }
 
-    public static async Task<bool> DeleteUser(HttpClient httpClient, int id, CancellationToken cancellationToken)
+    public static async Task<bool> DeleteUser(HttpClient httpClient, Guid id, CancellationToken cancellationToken)
     {
         var response = await httpClient.DeleteAsync($"/Users/Delete?id={id}", cancellationToken);
         return response.StatusCode == System.Net.HttpStatusCode.OK;
@@ -27,6 +27,6 @@ internal static class Requests
     public static Task<User[]?> GetUsers(HttpClient httpClient, Filter filter, CancellationToken cancellationToken)
         => httpClient.PostResponseAsync<User[], Filter>("/Users/Get", filter, cancellationToken);
 
-    public static Task<User?> GetUser(HttpClient httpClient, int id, CancellationToken cancellationToken)
+    public static Task<User?> GetUser(HttpClient httpClient, Guid id, CancellationToken cancellationToken)
         => httpClient.GetResponseAsync<User>($"/Users/GetById?id={id}", cancellationToken);
 }

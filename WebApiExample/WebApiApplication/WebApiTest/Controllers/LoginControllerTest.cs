@@ -6,7 +6,7 @@ namespace WebApiTest.Controllers;
 [TestClass]
 public sealed class LoginControllerTest
 {
-    IServiceProvider serviceProvider = Helper.GetServiceProvider();
+    private readonly IServiceProvider serviceProvider = Helper.GetServiceProvider();
 
     [TestMethod]
     public async Task Test1_Login()
@@ -26,7 +26,5 @@ public sealed class LoginControllerTest
             "/LoginCookie",
             new LoginAndPassword() { Login = "string", Password = "string" }, CancellationToken.None);
         Assert.IsNotNull(sToken);
-
-        var users = await client.PostResponseAsync<User[], Filter>("/Users/Get", new Filter() { }, CancellationToken.None);
     }
 }

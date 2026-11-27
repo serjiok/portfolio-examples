@@ -10,7 +10,7 @@ public sealed class LoginCommand : IRequest<bool>
     public required string Password { get; init; }
 }
 
-public sealed class LoginCommandHandler(IEntityService<int, User> userService) : IRequestHandler<LoginCommand, bool>
+public sealed class LoginCommandHandler(IEntityService<Guid, User> userService) : IRequestHandler<LoginCommand, bool>
 {
     public Task<bool> Handle(LoginCommand request, CancellationToken cancellationToken)
     {

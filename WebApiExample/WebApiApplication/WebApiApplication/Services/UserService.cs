@@ -7,7 +7,7 @@ using WebApiDatabase.Models;
 
 namespace WebApiApplication.Services;
 
-public sealed class UserService(IWrite<int, User> writeDB, IRead<int, User> readDB) : IEntityService<int, User>
+public sealed class UserService(IWrite<Guid, User> writeDB, IRead<Guid, User> readDB) : IEntityService<Guid, User>
 {
     public Task<User[]> ReadAsync(Expression<Func<User, bool>>? predicate = null, Models.Filter? filter = null, CancellationToken cancellationToken = default)
         => readDB.Read(predicate).ApplyFilter(filter).ToArrayAsync(cancellationToken);
@@ -24,7 +24,7 @@ public sealed class UserService(IWrite<int, User> writeDB, IRead<int, User> read
         await writeDB.SaveAsync(cancellationToken);
     }
 
-    public async Task DeleteAsync(int key, CancellationToken cancellationToken = default)
+    public async Task DeleteAsync(Guid key, CancellationToken cancellationToken = default)
     {
         await writeDB.DeleteAsync(key, cancellationToken);
         await writeDB.SaveAsync(cancellationToken);

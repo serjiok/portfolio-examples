@@ -6,7 +6,7 @@ using WebApiDatabase.Models;
 
 namespace WebApiDatabase.Repositories;
 
-public sealed class UserRepository(ContextDB context) : IRead<int, User>, IWrite<int, User>
+public sealed class UserRepository(ContextDB context) : IRead<Guid, User>, IWrite<Guid, User>
 {
     public IQueryable<User> Read(Expression<Func<User, bool>>? predicate = null)
     {
@@ -18,7 +18,7 @@ public sealed class UserRepository(ContextDB context) : IRead<int, User>, IWrite
 
     public Task AddAsync(User value, CancellationToken cancellationToken = default) => context.AddAsync(value, cancellationToken).AsTask();
 
-    public async Task DeleteAsync(int key, CancellationToken cancellationToken = default)
+    public async Task DeleteAsync(Guid key, CancellationToken cancellationToken = default)
     {
         var item = await Read(x => x.Id == key).SingleOrDefaultAsync(cancellationToken);
         if (item == null) return;

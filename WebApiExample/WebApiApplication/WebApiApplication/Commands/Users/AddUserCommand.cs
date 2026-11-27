@@ -10,7 +10,7 @@ public sealed class AddUserCommand : IRequest
     public required User User { get; set; }
 }
 
-internal sealed class AddUserCommandHandler(IEntityService<int, User> userService, IMediator mediator) : IRequestHandler<AddUserCommand>
+internal sealed class AddUserCommandHandler(IEntityService<Guid, User> userService, IMediator mediator) : IRequestHandler<AddUserCommand>
 {
     public async Task Handle(AddUserCommand request, CancellationToken cancellationToken)
     {

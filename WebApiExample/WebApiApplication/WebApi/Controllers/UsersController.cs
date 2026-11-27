@@ -34,7 +34,7 @@ public sealed class UsersController(IMediator mediator, IMapper mapper) : Contro
 
     [Authorize]
     [HttpGet(nameof(GetById))]
-    public async Task<IActionResult> GetById(int id, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> GetById(Guid id, CancellationToken cancellationToken = default)
     {
         var user = (await mediator.Send(new GetUsersCommand() { Id  = id }, cancellationToken)).FirstOrDefault();
         if (user is null) return NotFound();
@@ -53,7 +53,7 @@ public sealed class UsersController(IMediator mediator, IMapper mapper) : Contro
 
     [Authorize]
     [HttpDelete(nameof(Delete))]
-    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
+    public async Task<IActionResult> Delete(Guid id, CancellationToken cancellationToken = default)
     {
         await mediator.Send(new DeleteUserCommand() { Id = id }, cancellationToken);
         return Ok();

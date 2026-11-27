@@ -6,11 +6,13 @@ namespace WebApiTest.Controllers;
 [TestClass]
 public sealed class UsersControllerJwtTest
 {
+    private readonly Guid testGuid = Guid.Parse("3fa85f64-5717-4562-b3fc-2c963f66afa5");
+
     [TestMethod]
     public async Task Test1_Add()
     {
         var client = await Login(auth: EnAuth.None);
-        var result = await Requests.AddUser(client, new UserWithPassword() { Id = 1_000, Login = "test", Password = "test" }, CancellationToken.None);
+        var result = await Requests.AddUser(client, new UserWithPassword() { Id = testGuid, Login = "test2", Password = "test2" }, CancellationToken.None);
         Assert.IsTrue(result);
     }
 
@@ -19,7 +21,7 @@ public sealed class UsersControllerJwtTest
     {
         var client = await Login(auth: EnAuth.JWT);
         var users = await Requests.GetUsers(client, new Filter(), CancellationToken.None);
-        Assert.IsNotNull(users.Length > 0);
+        Assert.IsNotNull(users?.Length > 0);
     }
 
     [TestMethod]
@@ -27,14 +29,15 @@ public sealed class UsersControllerJwtTest
     {
         var client = await Login(auth: EnAuth.JWT);
         var users = await Requests.GetUsers(client, new Filter() { Search = "te"}, CancellationToken.None);
-        Assert.IsNotNull(users.Length > 0);
+        Assert.IsNotNull(users?.Length > 0);
     }
 
     [TestMethod]
     public async Task Test4_Update()
     {
         var client = await Login(auth: EnAuth.JWT);
-        var user = await Requests.GetUser(client, 1_000, CancellationToken.None);
+        var user = await Requests.GetUser(client, testGuid, CancellationToken.None);
+        Assert.IsNotNull(user);
         var result = await Requests.UpdateUser(client, new UserWithPassword() { Id = user.Id, Login = user.Login, Password = "123" }, CancellationToken.None);
         Assert.IsTrue(result);
     }
@@ -43,7 +46,8 @@ public sealed class UsersControllerJwtTest
     public async Task Test5_Delete()
     {
         var client = await Login(auth: EnAuth.JWT);
-        var user = await Requests.GetUser(client, 1_000, CancellationToken.None);
+        var user = await Requests.GetUser(client, testGuid, CancellationToken.None);
+        Assert.IsNotNull(user);
         var result = await Requests.DeleteUser(client, user.Id, CancellationToken.None);
         Assert.IsTrue(result);
     }
