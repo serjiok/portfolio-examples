@@ -6,6 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
 	<NuGetAudit>false</NuGetAudit>
 	<TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+	<InternalsVisibleTo>WebApiTest</InternalsVisibleTo>
   </PropertyGroup>
 
   <ItemGroup>
