@@ -17,6 +17,7 @@ public sealed class UsersControllerJwtTest
     }
 
     [TestMethod]
+    [DependsOn(nameof(Test1_Add))]
     public async Task Test2_Get()
     {
         var client = await Login(auth: EnAuth.JWT);
@@ -25,6 +26,7 @@ public sealed class UsersControllerJwtTest
     }
 
     [TestMethod]
+    [DependsOn(nameof(Test2_Get))]
     public async Task Test3_Search()
     {
         var client = await Login(auth: EnAuth.JWT);
@@ -33,6 +35,7 @@ public sealed class UsersControllerJwtTest
     }
 
     [TestMethod]
+    [DependsOn(nameof(Test3_Search))]
     public async Task Test4_Update()
     {
         var client = await Login(auth: EnAuth.JWT);
@@ -43,6 +46,7 @@ public sealed class UsersControllerJwtTest
     }
 
     [TestMethod]
+    [DependsOn(nameof(Test4_Update))]
     public async Task Test5_Delete()
     {
         var client = await Login(auth: EnAuth.JWT);
